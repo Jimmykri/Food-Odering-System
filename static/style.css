@@ -1,0 +1,761 @@
+@keyframes float {
+    0% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-12px);
+    }
+    100% {
+        transform: translateY(0px);
+    }
+}
+
+body {
+    background: radial-gradient(ellipse at bottom, #0d1b2a 0%, #000 100%);
+    overflow-x: hidden;
+    color: white;
+
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+* Star layers */
+.stars, .stars2, .stars3 {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-repeat: repeat;
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* Small stars */
+.stars {
+    background-image: radial-gradient(1px 1px at 20px 30px, #fff, transparent);
+    animation: moveStars 100s linear infinite;
+}
+/* Medium stars */
+.stars2 {
+    background-image: radial-gradient(2px 2px at 50px 80px, #aaa, transparent);
+    animation: moveStars 160s linear infinite;
+}
+
+/* Big stars */
+.stars3 {
+    background-image: radial-gradient(3px 3px at 90px 120px, #fff, transparent);
+    animation: moveStars 220s linear infinite;
+}
+#starCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background: radial-gradient(circle, #0d1b2a, #000);
+}
+
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* NAVBAR */
+.navbar {
+    background: linear-gradient(135deg, #d32f2f, #b71c1c);
+    color: white;
+    padding: 14px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    animation: slideDown 0.6s ease;
+}
+.navbar h1 {
+    font-size: 22px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+.navbar h1:hover{transform:scale(1.05)}
+
+/* MENU LIST */
+.navbar ul {
+    list-style: none;
+    display: flex;
+    gap: 18px;
+    align-items: center;
+    transition: all 0.4s ease;
+}
+/* LINKS & BUTTON */
+.navbar a,
+.navbar button {
+    color: white;
+    text-decoration: none;
+    background: none;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+    padding: 6px 12px;
+    border-radius: 5px;
+    transition: background 0.3s ease, transform 0.2s ease;
+}
+/* HOVER EFFECT */
+.navbar a:hover,
+.navbar button:hover {
+    background: rgba(3, 9, 28, 0.2);
+    transform: translateY(-2px);
+}
+
+/* CLICK EFFECT */
+.navbar a:active,
+.navbar button:active {
+    transform: scale(0.95);
+}
+
+/* HAMBURGER ICON */
+.menu-toggle {
+    display: none;
+    font-size: 28px;
+    cursor: pointer;
+    user-select: none;
+    transition: transform 0.3s ease;
+}
+.menu-toggle:hover {
+    transform: scale(1.1);
+}
+
+/* 📱 MOBILE & TABLET */
+@media (max-width: 768px) {
+    .menu-toggle {
+        display: block;
+    }
+    .navbar {
+        flex-wrap: wrap;
+    }
+
+    .navbar ul {
+        width: 100%;
+        flex-direction: column;
+        background: #c62828;
+        margin-top: 10px;
+        max-height: 0;
+        overflow: hidden;
+        border-radius: 0 0 10px 10px;
+        transition: max-height 0.4s ease;
+    }
+
+    .navbar ul.active {
+        max-height: 300px;
+        animation: fadeSlide 0.4s ease;
+    }
+
+    .navbar ul li {
+        width: 100%;
+        text-align: center;
+        padding: 12px 0;
+    }
+}
+
+/* 📱 SMALL MOBILE */
+ @media (max-width: 480px) {
+    .navbar h1 {
+        font-size: 18px;
+    }
+    .navbar a,
+    .navbar button {
+        font-size: 15px;
+    }
+} 
+/* ENTRY ANIMATION */
+ @keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+} 
+
+/* MOBILE MENU ANIMATION*/
+@keyframes fadeSlide {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+} 
+
+
+/* Hero Section */
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 60px 40px;
+    background: linear-gradient(to right, #fff3e0, #ffe0b2); 
+
+    background: radial-gradient(circle at bottom, #0b1d2a, #000);
+    overflow: hidden; 
+    position: relative;
+    min-height: 100vh; 
+}
+/*Hero background*/
+.hero::before {
+    content: "";
+    position: absolute;
+    top: -200%;
+    left: -200%;
+    width: 400%;
+    height: 400%;
+    /* background: url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80') no-repeat center center/cover; */
+    background-image: 
+        radial-gradient(2px 2px at 20px 30px, #fff, transparent),
+        radial-gradient(2px 2px at 100px 150px, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 200px 80px, #fff, transparent),
+        radial-gradient(1px 1px at 300px 200px, #fff, transparent),
+        radial-gradient(2px 2px at 400px 100px, #fff, transparent);
+    background-size: 500px 500px;
+    animation: starMove 120s linear infinite;
+    opacity: 0.6;
+    z-index: 0;
+}
+/* second layer = depth */
+.hero::after {
+    animation-duration: 200s;
+    opacity: 0.3;
+}
+@keyframes starsMove {
+    from {
+        transform: translateZ(0) translateY(0);
+    }
+    to {
+        transform: translateZ(300px) translateY(1000px);
+    }
+}
+.hero-content,
+.hero-image {
+    position: relative;
+    z-index: 2;
+}
+
+/* Text */
+ .hero-content {
+    max-width: 50%;
+    animation: slideLeft 1.2s ease;
+} 
+.hero-content h2 {
+    font-size: 42px;
+    margin-bottom: 15px;
+    color: #d32f2f;
+
+    animation:floatText 4s ease-in-out infinite;
+}
+.hero-content p {
+    font-size: 18px;
+    margin-bottom: 20px;
+    color: rgb(205, 151, 151);
+}
+.hero-btn {
+    padding: 12px 20px;
+    background: #d32f2f;
+    color: white;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 4px;
+
+    animation:float 3s ease-in-out infinite ;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.hero-btn:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 15px 30px rgba(255, 140, 0, 0.5);
+}
+
+/* Image */
+.hero-image {
+    max-width: 45%;
+    animation: slideRight 1.2s ease;
+}
+
+.hero-image img {
+    width: 100%;
+    border-radius: 12px;
+    animation: float 3s ease-in-out infinite;
+}
+/* Animations */
+@keyframes slideLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideRight {
+    from {
+        opacity: 0;
+        transform: translateX(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+/* 📱 Responsive */
+@media (max-width: 900px) {
+    .hero {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero-content,
+    .hero-image {
+        max-width: 100%;
+    }
+
+    .hero-content h2 {
+        font-size: 32px;
+    }
+
+    .hero-image {
+        margin-top: 30px;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-content h2 {
+        font-size: 26px;
+    }
+
+    .hero-content p {
+        font-size: 16px;
+    }
+}
+
+/* About Section (Transparent Background) */
+.about {
+    padding: 80px 20px;
+    background: transparent;   /* ⭐ stars visible rahenge */
+    position: relative;
+    z-index: 2;
+}
+
+.about-container {
+    max-width: 1100px;
+    margin: auto;
+    display: flex;
+    gap: 50px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+/* Floating glass boxes */
+.floating-box {
+    flex: 1;
+    min-width: 280px;
+    padding: 30px;
+    border-radius: 15px;
+
+    /* Glassmorphism */
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+
+    box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+
+    /* Floating animation */
+    animation: float 4s ease-in-out infinite;
+}
+
+.about-text {
+    color: #fff;
+}
+
+.about-text h2 {
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.about-text p {
+    line-height: 1.7;
+    color: #ddd;
+}
+
+/* Image floating */
+.about-image img {
+    width: 100%;
+    border-radius: 12px;
+}
+
+/* Floating Animation */
+@keyframes float {
+    0%   { transform: translateY(0); }
+    50%  { transform: translateY(-12px); }
+    100% { transform: translateY(0); }
+}
+
+/* 📱 Responsive */
+@media (max-width: 768px) {
+    .about-container {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+
+
+/* Menu Section */
+.menu {
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.menu h2 {
+    margin-bottom: 30px;
+    font-size: 50px;
+    color: #8c1212;
+}
+
+/* Grid-based responsive layout */
+.menu-items {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+/* Card */
+.card {
+    background: #253752;
+    color: white;
+    border-radius: 10px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    animation: float 7s ease-in-out infinite;   
+}
+/* Card Image */
+.card img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+}
+/* Card Content */
+.card h3 {
+    margin: 15px 0 5px;
+}
+.card p {
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+/* Hover (desktop) */
+@media (hover: hover) {
+    .card:hover {
+        transform: translateY(-15px) scale(1.05);
+        box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    }
+}
+/* Button */
+.card button {
+    width: 90%;
+    margin-bottom: 15px;
+    padding: 10px;
+    background: green;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+/* Mobile tweak */
+@media (max-width: 480px) {
+    .card img {
+        height: 130px;
+    }
+}
+
+
+/* Cart */
+.cart {
+    padding: 30px 20px;
+    background: #27334d;
+    max-width: 900px;
+    margin: 40px auto;
+    border-radius: 8px;
+     animation: float 8s ease-in-out infinite;
+}
+.cart h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 50px;
+    color: #8c1212;
+}
+
+/* Cart Itemd List */
+#cartItems {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+#cartItems li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgb(163, 149, 149);
+    padding: 12px 15px;
+    margin-bottom: 10px;
+    border-radius: 6px;
+    flex-wrap: wrap;
+    gap: 10px;
+    color: black;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.08); 
+}
+/* Quantity */
+.qty {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.qty button {
+    padding: 4px 10px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+/* Remove */
+.remove {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 18px;
+}
+/* Checkout Button */
+.checkout-btn {
+    width: 100%;
+    padding: 12px;
+    background: green;
+    color: white;
+    border: none;
+    font-size: 16px;
+    margin-top: 15px;
+    cursor: pointer;
+}
+
+/* 📱 Mobile Responsive */
+@media (max-width: 768px) {
+    .cart {
+        margin: 20px 10px;
+        padding: 20px 15px;
+    }
+
+    #cartItems li {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+        font-size: 15px;
+    }
+
+    .cart h3 {
+        text-align: center;
+        font-size: 17px;
+    }
+}
+/* 📱 Small Mobile */
+@media (max-width: 480px) {
+    #cartItems li {
+        font-size: 14px;
+        padding: 10px;
+    }
+
+    .cart h2 {
+        font-size: 20px;
+    }
+}
+
+
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(1, 0, 0, 0.5);
+}
+
+.modal-content {
+    background: white;
+    padding: 20px;
+    max-width: 320px;
+    margin: 120px auto;
+    border-radius: 6px;
+}
+
+.modal-content input {
+    width: 100%;
+    padding: 8px;
+    margin: 10px 0;
+}
+.modal-content button {
+    width: 100%;
+    padding: 10px;
+    background: #d32f2f;
+    color: white;
+    border: none;
+}
+
+.close {
+    float: right;
+    cursor: pointer;
+}
+/* Mobile */
+@media (max-width: 600px) {
+    #cartItems li {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+/* Login & Signup pages */
+.auth-box {
+    max-width: 350px;
+    margin: 100px auto;
+    padding: 20px;
+    border: 1px solid #ccc;
+    text-align: center;
+    border-radius: 6px;
+    background:#fff;
+    width: 320px;
+    position: relative;
+}
+.close-btn{
+  position:absolute;
+  top:10px;
+  right:12px;
+  font-size:22px;
+  cursor:pointer;
+  color:#000;
+
+  font-weight: bold;
+  z-index: 1000;
+}
+.close-btn:hover{
+  color:red;
+}
+.auth-box input {
+    width: 100%;
+    padding: 8px;
+    margin: 10px 0;
+}
+
+/* 📱 Mobile Responsive */
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .navbar ul {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .menu-items {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .card {
+        width: 90%;
+    }
+}
+
+button{
+    background-color: #4a33cc;
+    padding: 3px 10px;
+    border: none;
+    border-radius: 3px;
+}
+
+/* Footer */
+.footer {
+    background: #111;
+    color: #fff;
+    padding: 40px 20px 10px;
+}
+
+.footer-container {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.footer-box {
+    flex: 1;
+    min-width: 220px;
+}
+
+.footer-box h3 {
+    margin-bottom: 10px;
+}
+
+.footer-box ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-box ul li {
+    margin-bottom: 8px;
+}
+
+.footer-box a {
+    color: #ccc;
+    text-decoration: none;
+}
+
+.footer-box a:hover {
+    color: #ff9800;
+}
+
+.footer-bottom {
+    text-align: center;
+    border-top: 1px solid #333;
+    margin-top: 20px;
+    padding-top: 10px;
+    font-size: 14px;
+}
+
+/* 📱 Responsive Footer */
+@media (max-width: 768px) {
+    .footer-container {
+        flex-direction: column;
+        text-align: center;
+    }
+}
